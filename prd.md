@@ -2,7 +2,7 @@
 
 # U-MOVE - UMKM Movement & Opportunity for Various Experts
 
-**Versi:** 1.2  
+**Versi:** 1.1  
 **Status:** Draft revisi  
 **Tanggal:** 6 Desember 2026  
 **Platform:** Web Application  
@@ -210,12 +210,11 @@ Total baseline adalah 28 indikator. Seluruh indikator baseline berstatus `needs-
 | FR-11 | Pemrosesan assessment           | Sistem | Sistem memproses jawaban UMKM berdasarkan indikator dan aturan analisis yang aktif serta telah disetujui. |
 | FR-12 | Penyajian hasil analisis        | UMKM   | Sistem menampilkan gambaran kondisi usaha dan aspek yang membutuhkan perhatian berdasarkan snapshot yang tersedia. |
 | FR-13 | Penentuan prioritas             | Sistem | Sistem menunjukkan prioritas kebutuhan pengembangan berdasarkan aturan prioritas yang telah disetujui. |
-| FR-14 | Pengelolaan aturan rekomendasi tindakan | Admin | Admin dapat mengelola aturan yang menghubungkan hasil analisis dengan rekomendasi tindakan pengembangan usaha. |
+| FR-14 | Pengelolaan aturan rekomendasi  | Admin  | Admin dapat mengelola aturan yang menghubungkan hasil penilaian dengan rekomendasi tindakan. |
 | FR-15 | Rekomendasi tindakan            | UMKM   | Sistem menampilkan saran langkah pengembangan berdasarkan aturan dan konten rekomendasi yang telah disetujui. |
 | FR-16 | Rekomendasi layanan profesional | UMKM   | Sistem menampilkan kategori layanan profesional yang relevan dengan kebutuhan UMKM berdasarkan pemetaan yang tersedia. |
 | FR-17 | Pengelolaan pemetaan layanan    | Admin  | Admin dapat mengelola aturan pemetaan kebutuhan UMKM dengan kategori layanan profesional.    |
 | FR-26 | Snapshot hasil assessment       | Sistem | Saat assessment disubmit, sistem menyimpan snapshot temuan agar hasil historis tidak berubah ketika aturan diperbarui. |
-| FR-30 | Pengelolaan aturan analisis assessment | Admin | Admin dapat mengelola aturan IF-THEN untuk identifikasi kebutuhan dan prioritas assessment. |
 
 Ketentuan analisis:
 
@@ -226,7 +225,6 @@ Ketentuan analisis:
 5. Jika aturan atau snapshot belum tersedia, sistem menampilkan status belum tersedia atau belum dapat dianalisis, bukan nilai nol.
 6. Dimensi Keuangan belum memiliki indikator tervalidasi dan harus ditampilkan sebagai belum dinilai atau belum tersedia.
 7. Tidak ada skor numerik, bobot, rasio, atau agregasi persentase dalam analisis ini.
-8. Aturan analisis assessment (F4b) dan aturan rekomendasi tindakan (F5) dikelola sebagai dua kelompok aturan yang terpisah.
 
 ### 4.5 Professional Service Management
 
@@ -554,7 +552,7 @@ Kriteria berikut digunakan sebagai acuan awal untuk memeriksa apakah fungsi utam
 | AC-09 | UMKM dapat melihat hasil analisis dan prioritas kebutuhan usaha.                       |
 | AC-10 | UMKM dapat melihat rekomendasi tindakan pengembangan.                                  |
 | AC-11 | UMKM dapat melihat rekomendasi kategori layanan profesional yang relevan.              |
-| AC-12 | Admin dapat mengelola aturan rekomendasi tindakan dan pemetaan kategori layanan.       |
+| AC-12 | Admin dapat mengelola aturan rekomendasi dan pemetaan kategori layanan.                |
 | AC-13 | Admin dapat mengelola kategori layanan profesional.                                    |
 | AC-14 | UMKM dapat mencari dan melihat informasi freelancer serta layanan profesional.         |
 | AC-15 | UMKM dapat mengajukan permintaan kolaborasi kepada freelancer.                         |
@@ -569,7 +567,6 @@ Kriteria berikut digunakan sebagai acuan awal untuk memeriksa apakah fungsi utam
 | AC-24 | Pilihan `Belum menggunakan` pada `digital-platform` eksklusif di frontend dan backend. |
 | AC-25 | Jawaban `Tidak relevan` pada `legalitas-izin` memerlukan alasan.                       |
 | AC-26 | Jika data atau aturan belum tersedia, UI menampilkan status belum tersedia, bukan nilai nol atau hasil asumsi. |
-| AC-27 | Admin dapat mengelola aturan IF-THEN untuk identifikasi kebutuhan dan prioritas assessment. |
 
 ---
 
@@ -604,7 +601,7 @@ Catatan keputusan yang sudah ditetapkan:
 
 Keberhasilan pengembangan U-MOVE dinilai berdasarkan ketercapaian fungsi utama sistem, yaitu:
 
-1. Sistem dapat menerima jawaban assessment UMKM dan mengolahnya berdasarkan dimensi, indikator, serta aturan yang tersedia dan telah disetujui; dimensi yang belum memiliki indikator atau aturan tervalidasi ditampilkan sebagai belum dinilai.
+1. Sistem dapat menerima dan mengolah jawaban assessment UMKM berdasarkan tujuh dimensi kebutuhan usaha.
 2. Sistem dapat menampilkan hasil analisis dan prioritas kebutuhan pengembangan.
 3. Sistem dapat menghasilkan rekomendasi tindakan dan kategori layanan profesional berdasarkan aturan yang telah ditetapkan.
 4. UMKM dapat menemukan informasi freelancer dan mengajukan permintaan kolaborasi.
@@ -632,4 +629,3 @@ Assessment -> Analisis Kebutuhan -> Penentuan Prioritas -> Rekomendasi Tindakan 
 | ----- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | 1.0   | 5 Desember 2026    | PRD awal.                                                                                                             |
 | 1.1   | 6 Desember 2026    | Menambahkan Temukan/feed, postingan, status kolaborasi, Workspace, baseline 28 indikator, snapshot assessment, aturan jawaban khusus, dan acceptance criteria terkait. Menyelaraskan ruang lingkup dengan SRS U-MOVE v1.0 dan draft skripsi terbaru. |
-| 1.2   | 6 Desember 2026    | Memisahkan pengelolaan aturan analisis assessment (F4b) dari pengelolaan aturan rekomendasi tindakan (F5), menambahkan FR-30 dan AC-27, serta menyesuaikan indikator keberhasilan assessment agar mempertimbangkan ketersediaan indikator dan aturan yang telah disetujui. |
