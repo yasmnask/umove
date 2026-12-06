@@ -36,14 +36,14 @@ export default function SettingsPage() {
 
   return (
     <AuthenticatedShell>
-      <main className="min-h-screen bg-muted/35 px-5 py-8 sm:px-8 sm:py-12">
-        <div className="mx-auto max-w-4xl">
+      <main className="min-h-0 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
+        <div className="mx-auto max-w-[1040px]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Preferensi akun</p>
-            <h1 className="mt-2 font-serif text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Pengaturan</h1>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Atur profil, notifikasi, dan pengalaman UMKM Growth sesuai kebutuhanmu.</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">Preferensi akun</p>
+            <h1 className="mt-1.5 font-serif text-[30px] font-bold tracking-[-0.04em] sm:text-[34px]">Pengaturan</h1>
+            <p className="mt-1.5 text-[13px] leading-6 text-muted-foreground">Atur profil, notifikasi, dan pengalaman U-MOVE sesuai kebutuhanmu.</p>
           </div>
-          <div className="mt-8 grid gap-5">
+          <div className="mt-6 grid gap-4">
             <SettingsCard icon={UserRound} title="Profil dan akun" description="Informasi dasar yang tampil di ruang kolaborasi.">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Nama">
@@ -59,23 +59,23 @@ export default function SettingsPage() {
                   <input className="settings-input" value={user ? roleLabel(user.role) : 'Memuat...'} readOnly />
                 </Field>
               </div>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">Kelola informasi profil melalui <Link href={profileHref} className="font-semibold text-primary hover:underline">halaman profil</Link>.</p>
+              <p className="mt-3 text-[11px] leading-5 text-muted-foreground">Kelola informasi profil melalui <Link href={profileHref} className="font-semibold text-foreground hover:underline">halaman profil</Link>.</p>
             </SettingsCard>
             <SettingsCard icon={Bell} title="Notifikasi" description="Pilih pembaruan yang ingin kamu terima.">
               <Toggle label="Pembaruan proyek dan kolaborasi" checked={emailUpdates} onChange={setEmailUpdates} />
               <Toggle label="Ringkasan pertumbuhan mingguan" checked={weeklySummary} onChange={setWeeklySummary} />
             </SettingsCard>
             <SettingsCard icon={Palette} title="Tampilan" description="Preferensi tampilan akan mengikuti sistem perangkatmu.">
-              <div className="flex items-center justify-between rounded-2xl border border-border bg-background p-4">
+              <div className="flex items-center justify-between rounded-xl border border-border bg-background p-3.5">
                 <div>
-                  <p className="text-sm font-medium">Tema aplikasi</p>
-                  <p className="mt-1 text-xs text-muted-foreground">Mode terang aktif untuk fokus dan keterbacaan.</p>
+                  <p className="text-[12px] font-medium">Tema aplikasi</p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">Mode terang aktif untuk fokus dan keterbacaan.</p>
                 </div>
-                <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground">Terang</span>
+                <span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-medium text-secondary-foreground">Terang</span>
               </div>
             </SettingsCard>
             <SettingsCard icon={LockKeyhole} title="Keamanan" description="Kelola akses dan keamanan akunmu.">
-              <button className="rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium hover:bg-secondary">Ubah kata sandi</button>
+              <button className="rounded-full border border-border bg-card px-4 py-2 text-[11px] font-semibold hover:bg-secondary">Ubah kata sandi</button>
             </SettingsCard>
           </div>
           <div className="mt-6 flex justify-end">
@@ -84,7 +84,7 @@ export default function SettingsPage() {
                 setSaved(true)
                 window.setTimeout(() => setSaved(false), 2200)
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-chart-5"
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background"
             >
               {saved ? <Check className="size-4" /> : <Save className="size-4" />}
               {saved ? 'Tersimpan' : 'Simpan perubahan'}
@@ -98,24 +98,24 @@ export default function SettingsPage() {
 
 function SettingsCard({ icon: Icon, title, description, children }: { icon: typeof UserRound; title: string; description: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
-      <div className="flex items-start gap-3">
-        <span className="flex size-9 items-center justify-center rounded-xl bg-secondary text-primary">
-          <Icon className="size-4" />
+    <section className="rounded-2xl border border-border bg-card p-4 shadow-[0_12px_32px_-36px_rgba(46,93,150,0.4)] sm:p-5">
+      <div className="flex items-start gap-2.5">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-primary">
+          <Icon className="size-3.5" />
         </span>
         <div>
-          <h2 className="font-semibold">{title}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+          <h2 className="text-[13px] font-semibold">{title}</h2>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">{description}</p>
         </div>
       </div>
-      <div className="mt-6">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   )
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="flex flex-col gap-2 text-sm font-medium">
+    <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
       <span>{label}</span>
       {children}
     </label>
@@ -124,9 +124,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
-    <button type="button" onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 border-b border-border py-4 text-left last:border-b-0">
-      <span className="text-sm font-medium">{label}</span>
-      <span className={`relative h-6 w-11 rounded-full transition ${checked ? 'bg-primary' : 'bg-muted'}`}>
+    <button type="button" onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 border-b border-border py-3 text-left last:border-b-0">
+      <span className="text-[11px] font-medium">{label}</span>
+      <span className={`relative h-6 w-11 rounded-full transition ${checked ? 'bg-foreground' : 'bg-muted'}`}>
         <span className={`absolute top-1 size-4 rounded-full bg-white transition ${checked ? 'left-6' : 'left-1'}`} />
       </span>
     </button>

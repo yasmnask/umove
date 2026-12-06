@@ -48,48 +48,50 @@ export function CollaborationRequestForm({ initialProfessionalId = '' }: { initi
 
   return (
     <AuthenticatedShell>
-      <main className="min-h-screen bg-muted/35 px-5 py-8 sm:px-8 sm:py-12">
-        <div className="mx-auto max-w-3xl">
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" /> Kembali ke permintaan</Link>
-          <div className="mt-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Mulai percakapan profesional</p>
-            <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">Ajukan kolaborasi</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Ceritakan kebutuhan usaha dan freelancer yang ingin kamu ajak berdiskusi. Pengajuan ini menyatakan minat, bukan kesepakatan kerja atau transaksi.</p>
+      <main className="min-h-0 px-5 py-6 sm:px-7 lg:px-9 lg:py-7">
+        <div className="mx-auto max-w-[900px]">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-[11px] font-semibold text-primary"><ArrowLeft className="size-3.5" /> Kembali ke permintaan</Link>
+          <div className="mt-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">Mulai percakapan profesional</p>
+            <h1 className="mt-1.5 font-serif text-[30px] font-bold tracking-[-0.04em] sm:text-[34px]">Ajukan kolaborasi</h1>
+            <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted-foreground">Ceritakan kebutuhan usaha dan freelancer yang ingin kamu ajak berdiskusi. Pengajuan ini menyatakan minat, bukan kesepakatan kerja atau transaksi.</p>
           </div>
 
           {created ? (
-            <section className="mt-8 rounded-3xl border border-border bg-background p-8 text-center">
-              <CheckCircle2 className="mx-auto size-10 text-primary" />
-              <h2 className="mt-4 font-serif text-2xl font-semibold">Permintaan dikirim</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Membuka detail permintaan…</p>
+            <section className="mt-6 rounded-2xl border border-border bg-card p-6 text-center">
+              <CheckCircle2 className="mx-auto size-8 text-primary" />
+              <h2 className="mt-3 font-serif text-[20px] font-semibold">Permintaan dikirim</h2>
+              <p className="mt-1.5 text-[11px] text-muted-foreground">Membuka detail permintaan…</p>
             </section>
           ) : (
-            <form onSubmit={submit} className="mt-8 flex flex-col gap-5 rounded-3xl border border-border bg-background p-6 sm:p-8">
-              <label className="flex flex-col gap-2 text-sm font-medium">Nama usaha
-                <input required maxLength={100} value={businessName} onChange={(event) => setBusinessName(event.target.value)} className="rounded-xl border border-input bg-background px-3 py-3 text-sm font-normal outline-none focus:ring-2 focus:ring-ring" />
-              </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">Freelancer tujuan
-                <select required value={professionalId} onChange={(event) => setProfessionalId(event.target.value)} className="rounded-xl border border-input bg-background px-3 py-3 text-sm font-normal outline-none focus:ring-2 focus:ring-ring">
+            <form onSubmit={submit} className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5 text-[11px] font-semibold">Nama usaha
+                  <input required maxLength={100} value={businessName} onChange={(event) => setBusinessName(event.target.value)} className="rounded-xl border border-input bg-card px-3 py-2.5 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring" />
+                </label>
+                <label className="flex flex-col gap-1.5 text-[11px] font-semibold">Kategori kebutuhan
+                  <select required value={category} onChange={(event) => setCategory(event.target.value)} className="rounded-xl border border-input bg-card px-3 py-2.5 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring">
+                    {serviceCategoryOptions.map((option) => <option key={option.id} value={option.name}>{option.name}</option>)}
+                  </select>
+                </label>
+              </div>
+              <label className="flex flex-col gap-1.5 text-[11px] font-semibold">Freelancer tujuan
+                <select required value={professionalId} onChange={(event) => setProfessionalId(event.target.value)} className="rounded-xl border border-input bg-card px-3 py-2.5 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring">
                   <option value="">Pilih freelancer</option>
                   {profiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name} · {profile.title}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">Kategori kebutuhan
-                <select required value={category} onChange={(event) => setCategory(event.target.value)} className="rounded-xl border border-input bg-background px-3 py-3 text-sm font-normal outline-none focus:ring-2 focus:ring-ring">
-                  {serviceCategoryOptions.map((option) => <option key={option.id} value={option.name}>{option.name}</option>)}
-                </select>
+              <label className="flex flex-col gap-1.5 text-[11px] font-semibold">Judul permintaan
+                <input required maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Contoh: Diskusi identitas visual untuk produk kopi" className="rounded-xl border border-input bg-card px-3 py-2.5 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring" />
               </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">Judul permintaan
-                <input required maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Contoh: Diskusi identitas visual untuk produk kopi" className="rounded-xl border border-input bg-background px-3 py-3 text-sm font-normal outline-none focus:ring-2 focus:ring-ring" />
+              <label className="flex flex-col gap-1.5 text-[11px] font-semibold">Kebutuhan dan konteks
+                <textarea required minLength={20} maxLength={2000} rows={6} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Jelaskan kondisi usaha, bantuan yang dicari, dan hal yang ingin didiskusikan..." className="resize-y rounded-xl border border-input bg-card px-3 py-2.5 text-[12px] font-normal leading-6 outline-none focus:ring-2 focus:ring-ring" />
+                <span className="text-[10px] font-normal text-muted-foreground">{description.length}/2000 karakter</span>
               </label>
-              <label className="flex flex-col gap-2 text-sm font-medium">Kebutuhan dan konteks
-                <textarea required minLength={20} maxLength={2000} rows={6} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Jelaskan kondisi usaha, bantuan yang dicari, dan hal yang ingin didiskusikan..." className="resize-y rounded-xl border border-input bg-background px-3 py-3 text-sm font-normal leading-6 outline-none focus:ring-2 focus:ring-ring" />
-                <span className="text-xs font-normal text-muted-foreground">{description.length}/2000 karakter</span>
-              </label>
-              <div className="rounded-2xl bg-muted p-4 text-sm leading-6 text-muted-foreground">Belum ada pembayaran atau kesepakatan otomatis. Tinjau status dan tanggapan sebelum memutuskan langkah berikutnya.</div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
-                <Link href="/projects" className="rounded-xl px-3 py-2.5 text-sm font-semibold text-muted-foreground">Batal</Link>
-                <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"><Send className="size-4" /> Kirim permintaan</button>
+              <div className="rounded-xl bg-muted/70 p-3.5 text-[11px] leading-5 text-muted-foreground">Belum ada pembayaran atau kesepakatan otomatis. Tinjau status dan tanggapan sebelum memutuskan langkah berikutnya.</div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <Link href="/projects" className="rounded-full px-3 py-2.5 text-[11px] font-semibold text-muted-foreground">Batal</Link>
+                <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background"><Send className="size-3.5" /> Kirim permintaan</button>
               </div>
             </form>
           )}

@@ -48,7 +48,7 @@ const sectors = [
 ]
 
 const inputClass =
-  'w-full rounded-xl border border-input bg-muted/55 px-4 py-3 text-sm outline-none ring-primary/15 placeholder:text-muted-foreground focus:border-primary/40 focus:ring-4'
+  'w-full rounded-xl border border-input bg-muted/45 px-3.5 py-2.5 text-[13px] outline-none ring-primary/15 placeholder:text-muted-foreground focus:border-primary/40 focus:ring-4'
 
 function formFromProfile(profile: BusinessProfile | null): ProfileForm {
   if (!profile) return emptyForm
@@ -148,15 +148,15 @@ export default function BusinessProfilePage() {
 
   return (
     <UMoveShell>
-      <section className="px-5 py-7 sm:px-7 lg:px-10 lg:py-9">
+      <section className="px-5 py-6 sm:px-7 lg:px-9 lg:py-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h1 className="font-serif text-[34px] font-bold tracking-[-0.045em] sm:text-[42px]">Profil Usaha UMKM</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            <h1 className="font-serif text-[30px] font-bold tracking-[-0.04em] sm:text-[34px]">Profil Usaha</h1>
+            <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted-foreground">
               Lengkapi identitas usaha agar hasil analisis dan rekomendasi lebih relevan.
             </p>
           </div>
-          <span className={`w-fit rounded-full px-4 py-2 text-xs font-semibold ${completeness === 100 ? 'bg-accent text-accent-foreground' : 'bg-[#fbf0d4] text-[#7a5b17]'}`}>
+          <span className={`w-fit rounded-full px-3.5 py-1.5 text-[10px] font-semibold ${completeness === 100 ? 'bg-secondary text-secondary-foreground' : 'bg-accent text-accent-foreground'}`}>
             {completeness === 100 ? 'Profil Lengkap 100%' : `Profil ${completeness}%`}
           </span>
         </div>
@@ -175,49 +175,49 @@ export default function BusinessProfilePage() {
             </div>
           </div>
         ) : (
-          <div className="mt-7 grid gap-4 lg:grid-cols-[minmax(250px,0.58fr)_1.42fr]">
-            <aside className="h-fit rounded-[1.35rem] border border-white/70 bg-card p-5 shadow-[0_16px_44px_-38px_rgba(29,58,95,0.45)] sm:p-6">
+          <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(250px,0.56fr)_1.44fr]">
+            <aside className="h-fit rounded-[1.15rem] border border-border/70 bg-card p-5 shadow-[0_16px_44px_-40px_rgba(46,93,150,0.4)] sm:p-6">
               <div className="flex items-center gap-4">
-                <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-xl font-semibold text-primary-foreground">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-secondary font-serif text-lg font-semibold text-primary">
                   {initials(form.business_name || 'Usaha')}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-serif text-xl font-semibold">{loading ? 'Memuat usaha…' : form.business_name || 'Nama usaha belum diisi'}</p>
-                  <p className="mt-1 truncate text-xs text-muted-foreground">Pemilik: {form.owner_name || user?.name || 'Belum diisi'}</p>
+                  <p className="truncate font-serif text-[17px] font-semibold">{loading ? 'Memuat usaha…' : form.business_name || 'Nama usaha belum diisi'}</p>
+                  <p className="mt-1 truncate text-[11px] text-muted-foreground">Pemilik: {form.owner_name || user?.name || 'Belum diisi'}</p>
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-border/70 pt-2">
+              <div className="mt-5 border-t border-border/70 pt-2">
                 <InfoRow label="Sektor Usaha" value={form.category || 'Belum diisi'} />
                 <InfoRow label="Skala Usaha" value={profile?.employee_count || 'Belum diisi'} />
-                <InfoRow label="Komunitas" value="UMKM Tuben Mbois" />
+                <InfoRow label="Komunitas" value="UMKM Tuban Mbois" />
               </div>
 
-              <div className="mt-5 flex items-center gap-2 rounded-xl bg-secondary/75 px-3.5 py-3 text-[11px] leading-5 text-secondary-foreground">
+              <div className="mt-4 flex items-center gap-2 rounded-xl bg-secondary/65 px-3.5 py-2.5 text-[10px] leading-5 text-secondary-foreground">
                 <MapPin className="size-4 shrink-0" />
                 {form.location || 'Domisili usaha belum diisi'}
               </div>
             </aside>
 
-            <form onSubmit={submit} className="rounded-[1.35rem] border border-white/70 bg-card p-5 shadow-[0_16px_44px_-38px_rgba(29,58,95,0.45)] sm:p-7">
+            <form onSubmit={submit} className="rounded-[1.15rem] border border-border/70 bg-card p-5 shadow-[0_16px_44px_-40px_rgba(46,93,150,0.4)] sm:p-6">
               <div className="flex items-start gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-                  <Store className="size-5" />
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <Store className="size-4" />
                 </span>
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold">Informasi Identitas Usaha</h2>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">Data ini menjadi konteks utama untuk assessment dan rekomendasi.</p>
+                  <h2 className="font-serif text-[20px] font-semibold">Informasi Identitas Usaha</h2>
+                  <p className="mt-1 text-[11px] leading-5 text-muted-foreground">Data ini menjadi konteks utama untuk assessment dan rekomendasi.</p>
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-border/70 pt-6">
+              <div className="mt-5 border-t border-border/70 pt-5">
                 {loading ? (
                   <div role="status" className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
                     <Loader2 className="size-4 animate-spin" /> Memuat profil usaha…
                   </div>
                 ) : (
                   <>
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Nama Usaha" htmlFor="business-name">
                         <input
                           id="business-name"
@@ -296,7 +296,7 @@ export default function BusinessProfilePage() {
                       <button
                         type="submit"
                         disabled={saving}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm disabled:cursor-not-allowed disabled:opacity-70"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[12px] font-semibold text-background shadow-sm disabled:cursor-not-allowed disabled:opacity-70"
                       >
                         {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
                         {saving ? 'Menyimpan…' : 'Simpan Perubahan Profil'}

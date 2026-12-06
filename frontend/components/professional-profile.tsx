@@ -144,79 +144,79 @@ export function ProfessionalProfileView({ profileId }: { profileId: string }) {
   const canManage = user?.role === 'freelancer'
 
   return (
-    <main className="min-h-screen bg-muted/35 px-5 py-6 sm:px-8 sm:py-10">
-      <div className="mx-auto max-w-6xl">
-            <Link href="/discover?type=professionals" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
-              <ArrowLeft className="size-4" /> Kembali ke Temukan Profesional
+    <main className="px-4 py-5 text-foreground sm:px-6 lg:px-8 lg:py-7">
+      <div className="mx-auto max-w-[1320px]">
+            <Link href="/discover?type=professionals" className="inline-flex items-center gap-2 text-[11px] font-medium text-muted-foreground hover:text-foreground">
+              <ArrowLeft className="size-3.5" /> Kembali ke Temukan Profesional
             </Link>
 
             {!ready ? (
-              <p className="mt-10 inline-flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Memuat profil...</p>
+              <p className="mt-6 inline-flex items-center gap-2 text-[12px] text-muted-foreground"><Loader2 className="size-4 animate-spin" />Memuat profil...</p>
             ) : error ? (
-              <section className="mt-8 rounded-3xl border border-border bg-background p-8">
-                <h1 className="font-serif text-3xl font-semibold">Profil belum dapat dimuat</h1>
-                <p role="alert" className="mt-3 text-sm leading-6 text-muted-foreground">{error}</p>
-                <button type="button" onClick={retry} className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold">Coba lagi</button>
+              <section className="mt-5 rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <h1 className="font-serif text-[24px] font-bold tracking-[-0.03em]">Profil belum dapat dimuat</h1>
+                <p role="alert" className="mt-2 text-[12px] leading-5 text-muted-foreground">{error}</p>
+                <button type="button" onClick={retry} className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-[11px] font-semibold">Coba lagi</button>
               </section>
             ) : !profile ? (
-              <section className="mt-8 rounded-3xl border border-border bg-background p-8">
-                <h1 className="font-serif text-3xl font-semibold">Profil tidak ditemukan</h1>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">Profil ini tidak tersedia di direktori saat ini.</p>
-                <Link href="/discover?type=professionals" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">Jelajahi profesional <ArrowRight className="size-4" /></Link>
+              <section className="mt-5 rounded-2xl border border-border bg-card p-5 sm:p-6">
+                <h1 className="font-serif text-[24px] font-bold tracking-[-0.03em]">Profil tidak ditemukan</h1>
+                <p className="mt-2 text-[12px] leading-5 text-muted-foreground">Profil ini tidak tersedia di direktori saat ini.</p>
+                <Link href="/discover?type=professionals" className="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold text-primary">Jelajahi profesional <ArrowRight className="size-3.5" /></Link>
               </section>
             ) : (
               <>
                 {profile.isSample && <DemoNotice />}
-                <section className="mt-6 rounded-3xl border border-border bg-background p-6 sm:p-9">
-                  <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
+                <section className="mt-4 rounded-2xl border border-border bg-card p-5 sm:p-6">
+                  <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
                     <div className="flex items-start gap-4">
-                      <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-secondary font-serif text-2xl font-semibold text-primary">{initials(profile.name)}</span>
+                      <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-secondary font-serif text-xl font-semibold text-primary">{initials(profile.name)}</span>
                       <div>
-                        <h1 className="font-serif text-3xl font-semibold tracking-tight">{profile.name}</h1>
-                        <p className="mt-1 text-sm text-muted-foreground">{profile.title || 'Profesional'}{profile.handle ? ` · @${profile.handle}` : ''}</p>
-                        <p className="mt-3 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="size-4" />{profile.location || 'Domisili belum ditambahkan'}</p>
+                        <h1 className="font-serif text-[26px] font-bold tracking-[-0.03em]">{profile.name}</h1>
+                        <p className="mt-1 text-[12px] text-muted-foreground">{profile.title || 'Profesional'}{profile.handle ? ` · @${profile.handle}` : ''}</p>
+                        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted-foreground"><MapPin className="size-3.5" />{profile.location || 'Domisili belum ditambahkan'}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Link href={`/projects/new?professional=${encodeURIComponent(profile.id)}`} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">
-                        Ajukan kolaborasi <ArrowRight className="size-4" />
+                      <Link href={`/projects/new?professional=${encodeURIComponent(profile.id)}`} className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background">
+                        Ajukan kolaborasi <ArrowRight className="size-3.5" />
                       </Link>
                       {canManage && (
-                        <Link href="/professionals/me/edit" className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold">
-                          <Pencil className="size-4" /> Kelola profil
+                        <Link href="/professionals/me/edit" className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[11px] font-semibold">
+                          <Pencil className="size-3.5" /> Kelola profil
                         </Link>
                       )}
                     </div>
                   </div>
-                  <p className="mt-7 max-w-3xl text-sm leading-7 text-muted-foreground">{profile.bio || 'Deskripsi profil belum ditambahkan.'}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <p className="mt-5 max-w-3xl text-[12px] leading-6 text-muted-foreground">{profile.bio || 'Deskripsi profil belum ditambahkan.'}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
                     {profile.services.length > 0 ? Array.from(new Set(profile.services.map((service) => service.categoryName))).map((categoryName) => (
-                      <span key={categoryName} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-primary">{categoryName}</span>
-                    )) : <span className="text-sm text-muted-foreground">Kategori layanan belum ditambahkan.</span>}
+                      <span key={categoryName} className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-semibold text-primary">{categoryName}</span>
+                    )) : <span className="text-[11px] text-muted-foreground">Kategori layanan belum ditambahkan.</span>}
                   </div>
                 </section>
 
-                <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-                  <div className="flex flex-col gap-6">
-                    <section className="rounded-3xl border border-border bg-background p-6 sm:p-8">
-                      <div className="flex items-center gap-3"><BriefcaseBusiness className="size-5 text-primary" /><h2 className="font-serif text-2xl font-semibold">Layanan profesional</h2></div>
-                      {profile.services.length > 0 ? <div className="mt-5 flex flex-col gap-4">{profile.services.map((service) => <article key={service.id} className="rounded-2xl bg-muted p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-semibold">{service.title}</h3><span className="rounded-full bg-background px-3 py-1 text-xs text-muted-foreground">{service.categoryName}</span></div><p className="mt-2 text-sm leading-6 text-muted-foreground">{service.description || 'Deskripsi layanan belum ditambahkan.'}</p>{service.skills.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{service.skills.map((skill) => <span key={skill} className="rounded-full bg-background px-2.5 py-1 text-xs text-muted-foreground">{skill}</span>)}</div>}</article>)}</div> : <EmptyDetail>Belum ada layanan yang dicantumkan.</EmptyDetail>}
+                <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+                  <div className="flex flex-col gap-4">
+                    <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                      <div className="flex items-center gap-2.5"><BriefcaseBusiness className="size-4 text-primary" /><h2 className="font-serif text-[20px] font-semibold">Layanan profesional</h2></div>
+                      {profile.services.length > 0 ? <div className="mt-4 flex flex-col gap-3">{profile.services.map((service) => <article key={service.id} className="rounded-xl bg-muted/70 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-[12px] font-semibold">{service.title}</h3><span className="rounded-full bg-card px-2.5 py-1 text-[9px] text-muted-foreground">{service.categoryName}</span></div><p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">{service.description || 'Deskripsi layanan belum ditambahkan.'}</p>{service.skills.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{service.skills.map((skill) => <span key={skill} className="rounded-full bg-card px-2.5 py-1 text-[9px] text-muted-foreground">{skill}</span>)}</div>}</article>)}</div> : <EmptyDetail>Belum ada layanan yang dicantumkan.</EmptyDetail>}
                     </section>
 
-                    <section className="rounded-3xl border border-border bg-background p-6 sm:p-8">
-                      <h2 className="font-serif text-2xl font-semibold">Portofolio</h2>
-                      {profile.portfolios.length > 0 ? <div className="mt-5 grid gap-3 sm:grid-cols-2">{profile.portfolios.map((item) => <PortfolioCard key={item.id} item={item} />)}</div> : <EmptyDetail>Belum ada item portofolio.</EmptyDetail>}
+                    <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                      <h2 className="font-serif text-[20px] font-semibold">Portofolio</h2>
+                      {profile.portfolios.length > 0 ? <div className="mt-4 grid gap-3 sm:grid-cols-2">{profile.portfolios.map((item) => <PortfolioCard key={item.id} item={item} />)}</div> : <EmptyDetail>Belum ada item portofolio.</EmptyDetail>}
                     </section>
                   </div>
 
-                  <aside className="flex flex-col gap-6">
-                    <section className="rounded-3xl border border-border bg-background p-6">
-                      <h2 className="font-serif text-xl font-semibold">Keahlian</h2>
-                      {profile.skills.length > 0 ? <div className="mt-4 flex flex-wrap gap-2">{profile.skills.map((skill) => <span key={skill} className="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground">{skill}</span>)}</div> : <EmptyDetail>Keahlian belum ditambahkan.</EmptyDetail>}
+                  <aside className="flex flex-col gap-4">
+                    <section className="rounded-2xl border border-border bg-card p-4">
+                      <h2 className="font-serif text-[17px] font-semibold">Keahlian</h2>
+                      {profile.skills.length > 0 ? <div className="mt-3 flex flex-wrap gap-1.5">{profile.skills.map((skill) => <span key={skill} className="rounded-full bg-muted px-2.5 py-1 text-[10px] text-muted-foreground">{skill}</span>)}</div> : <EmptyDetail>Keahlian belum ditambahkan.</EmptyDetail>}
                     </section>
-                    <section className="rounded-3xl border border-border bg-background p-6">
-                      <h2 className="font-serif text-xl font-semibold">Pengalaman</h2>
-                      <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-foreground">{profile.experience || 'Informasi pengalaman belum ditambahkan.'}</p>
+                    <section className="rounded-2xl border border-border bg-card p-4">
+                      <h2 className="font-serif text-[17px] font-semibold">Pengalaman</h2>
+                      <p className="mt-2 whitespace-pre-line text-[11px] leading-5 text-muted-foreground">{profile.experience || 'Informasi pengalaman belum ditambahkan.'}</p>
                     </section>
                   </aside>
                 </div>
@@ -470,46 +470,46 @@ export function ProfessionalProfileEditor() {
   return (
     <AuthGuard allowedRoles={['freelancer']}>
       <AuthenticatedShell>
-        <main className="min-h-screen bg-muted/35 px-5 py-6 sm:px-8 sm:py-10">
-          <div className="mx-auto max-w-4xl">
-            <Link href={profileId ? `/professionals/${profileId}` : '/discover?type=professionals'} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Kembali ke profil</Link>
-            <div className="mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Profil Profesional</p>
-              <h1 className="mt-2 font-serif text-4xl font-semibold">Kelola profil freelancer</h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Lengkapi domisili, keahlian, pengalaman, layanan, dan portofolio agar UMKM memahami penawaranmu.</p>
+        <main className="min-h-0 px-5 py-6 sm:px-7 lg:px-9 lg:py-7">
+          <div className="mx-auto max-w-[1080px]">
+            <Link href={profileId ? `/professionals/${profileId}` : '/discover?type=professionals'} className="inline-flex items-center gap-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3.5" /> Kembali ke profil</Link>
+            <div className="mt-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">Profil Profesional</p>
+              <h1 className="mt-1.5 font-serif text-[30px] font-bold tracking-[-0.04em] sm:text-[34px]">Kelola profil freelancer</h1>
+              <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted-foreground">Lengkapi domisili, keahlian, pengalaman, layanan, dan portofolio agar UMKM memahami penawaranmu.</p>
             </div>
 
-            {!ready ? <p className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Memuat profil...</p> : (
-              <form onSubmit={submit} className="mt-8 flex flex-col gap-6">
-                {error && <p role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">{error}</p>}
+            {!ready ? <p className="mt-5 inline-flex items-center gap-2 text-[12px] text-muted-foreground"><Loader2 className="size-4 animate-spin" />Memuat profil...</p> : (
+              <form onSubmit={submit} className="mt-5 flex flex-col gap-4">
+                {error && <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-3.5 text-[11px] text-destructive">{error}</p>}
 
-                <section className="rounded-3xl border border-border bg-background p-6 sm:p-8">
-                  <h2 className="font-serif text-2xl font-semibold">Informasi profil</h2>
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                  <h2 className="font-serif text-[20px] font-semibold">Informasi profil</h2>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <Field label="Nama"><input required value={name} onChange={(event) => { setName(event.target.value); setSaved(false) }} className={inputClass} /></Field>
                     <Field label="Username" helper="Huruf, angka, titik, garis bawah, atau tanda hubung."><input value={handle} onChange={(event) => { setHandle(event.target.value); setSaved(false) }} className={inputClass} placeholder="nama-pengguna" /></Field>
                     <Field label="Profesi"><input value={title} onChange={(event) => { setTitle(event.target.value); setSaved(false) }} className={inputClass} /></Field>
                     <Field label="Domisili"><input value={location} onChange={(event) => { setLocation(event.target.value); setSaved(false) }} className={inputClass} /></Field>
                     <div className="sm:col-span-2"><Field label="Keahlian, pisahkan dengan koma"><input value={skills} onChange={(event) => { setSkills(event.target.value); setSaved(false) }} className={inputClass} /></Field></div>
-                    <div className="sm:col-span-2"><Field label="Tentang saya"><textarea rows={4} value={bio} onChange={(event) => { setBio(event.target.value); setSaved(false) }} className={inputClass} /></Field></div>
-                    <div className="sm:col-span-2"><Field label="Pengalaman"><textarea rows={4} value={experience} onChange={(event) => { setExperience(event.target.value); setSaved(false) }} className={inputClass} /></Field></div>
+                    <div className="sm:col-span-2"><Field label="Tentang saya"><textarea rows={3} value={bio} onChange={(event) => { setBio(event.target.value); setSaved(false) }} className={inputClass} /></Field></div>
+                    <div className="sm:col-span-2"><Field label="Pengalaman"><textarea rows={3} value={experience} onChange={(event) => { setExperience(event.target.value); setSaved(false) }} className={inputClass} /></Field></div>
                   </div>
                 </section>
 
-                <section className="rounded-3xl border border-border bg-background p-6 sm:p-8">
-                  <div className="flex items-center justify-between gap-4"><div><h2 className="font-serif text-2xl font-semibold">Layanan</h2><p className="mt-1 text-sm text-muted-foreground">Pilih kategori yang sesuai dengan layanan yang benar-benar kamu tawarkan.</p></div><button type="button" onClick={addService} className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold"><Plus className="size-4" /> Tambah</button></div>
-                  <div className="mt-5 flex flex-col gap-4">
-                    {services.map((service) => <fieldset key={service.clientId} className="rounded-2xl bg-muted p-4 sm:p-5"><div className="flex items-center justify-between gap-3"><legend className="font-semibold">Detail layanan</legend><button type="button" onClick={() => removeService(service.clientId)} className="rounded-lg p-2 text-muted-foreground hover:bg-background hover:text-destructive" aria-label={`Hapus layanan ${service.title || 'tanpa judul'}`}><Trash2 className="size-4" /></button></div><div className="mt-4 grid gap-4 sm:grid-cols-2"><Field label="Nama layanan"><input required value={service.title} onChange={(event) => updateService(service.clientId, { title: event.target.value })} className={inputClass} /></Field><Field label="Kategori"><select required value={service.service_category_id} onChange={(event) => { const categoryId = Number(event.target.value); updateService(service.clientId, { service_category_id: categoryId, categoryName: categoryOptions.find((category) => category.id === categoryId)?.name }) }} className={inputClass}>{categoryOptions.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></Field><div className="sm:col-span-2"><Field label="Deskripsi layanan"><textarea rows={3} value={service.description} onChange={(event) => updateService(service.clientId, { description: event.target.value })} className={inputClass} /></Field></div><div className="sm:col-span-2"><Field label="Keahlian terkait, pisahkan dengan koma"><input value={service.skills} onChange={(event) => updateService(service.clientId, { skills: event.target.value })} className={inputClass} /></Field></div><label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={service.active} onChange={(event) => updateService(service.clientId, { active: event.target.checked })} /> Tampilkan layanan ini di profil publik</label></div></fieldset>)}
-                    {services.length === 0 && <p className="rounded-2xl bg-muted p-4 text-sm text-muted-foreground">Belum ada layanan. Tambahkan layanan untuk tampil pada profil publikmu.</p>}
+                <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-4"><div><h2 className="font-serif text-[20px] font-semibold">Layanan</h2><p className="mt-1 text-[11px] text-muted-foreground">Pilih kategori yang sesuai dengan layanan yang benar-benar kamu tawarkan.</p></div><button type="button" onClick={addService} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-3 py-1.5 text-[11px] font-semibold"><Plus className="size-3.5" /> Tambah</button></div>
+                  <div className="mt-4 flex flex-col gap-3">
+                    {services.map((service) => <fieldset key={service.clientId} className="rounded-xl bg-muted/70 p-3.5 sm:p-4"><div className="flex items-center justify-between gap-3"><legend className="text-[12px] font-semibold">Detail layanan</legend><button type="button" onClick={() => removeService(service.clientId)} className="rounded-lg p-2 text-muted-foreground hover:bg-card hover:text-destructive" aria-label={`Hapus layanan ${service.title || 'tanpa judul'}`}><Trash2 className="size-4" /></button></div><div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="Nama layanan"><input required value={service.title} onChange={(event) => updateService(service.clientId, { title: event.target.value })} className={inputClass} /></Field><Field label="Kategori"><select required value={service.service_category_id} onChange={(event) => { const categoryId = Number(event.target.value); updateService(service.clientId, { service_category_id: categoryId, categoryName: categoryOptions.find((category) => category.id === categoryId)?.name }) }} className={inputClass}>{categoryOptions.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></Field><div className="sm:col-span-2"><Field label="Deskripsi layanan"><textarea rows={3} value={service.description} onChange={(event) => updateService(service.clientId, { description: event.target.value })} className={inputClass} /></Field></div><div className="sm:col-span-2"><Field label="Keahlian terkait, pisahkan dengan koma"><input value={service.skills} onChange={(event) => updateService(service.clientId, { skills: event.target.value })} className={inputClass} /></Field></div><label className="flex items-center gap-2 text-[11px] sm:col-span-2"><input type="checkbox" checked={service.active} onChange={(event) => updateService(service.clientId, { active: event.target.checked })} /> Tampilkan layanan ini di profil publik</label></div></fieldset>)}
+                    {services.length === 0 && <p className="rounded-xl bg-muted/70 p-3.5 text-[11px] text-muted-foreground">Belum ada layanan. Tambahkan layanan untuk tampil pada profil publikmu.</p>}
                   </div>
                 </section>
 
-                <section className="rounded-3xl border border-border bg-background p-6 sm:p-8">
-                  <div className="flex items-center justify-between gap-4"><div><h2 className="font-serif text-2xl font-semibold">Portofolio</h2><p className="mt-1 text-sm text-muted-foreground">Tambahkan karya atau informasi pendukung.</p></div><button type="button" onClick={addPortfolio} className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold"><Plus className="size-4" /> Tambah</button></div>
-                  <div className="mt-5 flex flex-col gap-4">{portfolios.map((item) => <fieldset key={item.clientId} className="rounded-2xl bg-muted p-4 sm:p-5"><div className="flex items-center justify-between gap-3"><legend className="font-semibold">Item portofolio</legend><button type="button" onClick={() => removePortfolio(item.clientId)} className="rounded-lg p-2 text-muted-foreground hover:bg-background hover:text-destructive" aria-label={`Hapus portofolio ${item.title || 'tanpa judul'}`}><Trash2 className="size-4" /></button></div><div className="mt-4 grid gap-4"><Field label="Judul"><input required value={item.title} onChange={(event) => updatePortfolio(item.clientId, { title: event.target.value })} className={inputClass} /></Field><Field label="Ringkasan"><textarea rows={3} value={item.description} onChange={(event) => updatePortfolio(item.clientId, { description: event.target.value })} className={inputClass} /></Field><Field label="Tautan (opsional)"><input type="url" value={item.url} onChange={(event) => updatePortfolio(item.clientId, { url: event.target.value })} className={inputClass} placeholder="https://..." /></Field></div></fieldset>)}{portfolios.length === 0 && <p className="rounded-2xl bg-muted p-4 text-sm text-muted-foreground">Belum ada item portofolio.</p>}</div>
+                <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-4"><div><h2 className="font-serif text-[20px] font-semibold">Portofolio</h2><p className="mt-1 text-[11px] text-muted-foreground">Tambahkan karya atau informasi pendukung.</p></div><button type="button" onClick={addPortfolio} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-3 py-1.5 text-[11px] font-semibold"><Plus className="size-3.5" /> Tambah</button></div>
+                  <div className="mt-4 flex flex-col gap-3">{portfolios.map((item) => <fieldset key={item.clientId} className="rounded-xl bg-muted/70 p-3.5 sm:p-4"><div className="flex items-center justify-between gap-3"><legend className="text-[12px] font-semibold">Item portofolio</legend><button type="button" onClick={() => removePortfolio(item.clientId)} className="rounded-lg p-2 text-muted-foreground hover:bg-card hover:text-destructive" aria-label={`Hapus portofolio ${item.title || 'tanpa judul'}`}><Trash2 className="size-4" /></button></div><div className="mt-3 grid gap-3"><Field label="Judul"><input required value={item.title} onChange={(event) => updatePortfolio(item.clientId, { title: event.target.value })} className={inputClass} /></Field><Field label="Ringkasan"><textarea rows={3} value={item.description} onChange={(event) => updatePortfolio(item.clientId, { description: event.target.value })} className={inputClass} /></Field><Field label="Tautan (opsional)"><input type="url" value={item.url} onChange={(event) => updatePortfolio(item.clientId, { url: event.target.value })} className={inputClass} placeholder="https://..." /></Field></div></fieldset>)}{portfolios.length === 0 && <p className="rounded-xl bg-muted/70 p-3.5 text-[11px] text-muted-foreground">Belum ada item portofolio.</p>}</div>
                 </section>
 
-                <div className="flex flex-wrap items-center gap-4"><button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60">{saving ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}{saving ? 'Menyimpan...' : 'Simpan profil'}</button>{saved && <p role="status" className="text-sm font-medium text-primary">Perubahan tersimpan di server.</p>}</div>
+                <div className="flex flex-wrap items-center gap-3"><button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background disabled:opacity-60">{saving ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}{saving ? 'Menyimpan...' : 'Simpan profil'}</button>{saved && <p role="status" className="text-[11px] font-medium text-primary">Perubahan tersimpan di server.</p>}</div>
               </form>
             )}
           </div>
@@ -520,21 +520,21 @@ export function ProfessionalProfileEditor() {
 }
 
 function DemoNotice() {
-  return <p className="mt-5 rounded-2xl border border-border bg-secondary/70 p-4 text-sm leading-6 text-secondary-foreground">Profil ini adalah data contoh untuk pratinjau. Profil freelancer asli akan tampil setelah dibuat melalui pengelolaan profil.</p>
+  return <p className="mt-4 rounded-xl border border-border bg-secondary/65 p-3.5 text-[11px] leading-5 text-secondary-foreground">Profil ini adalah data contoh untuk pratinjau. Profil freelancer asli akan tampil setelah dibuat melalui pengelolaan profil.</p>
 }
 
 function EmptyDetail({ children }: { children: React.ReactNode }) {
-  return <p className="mt-4 text-sm leading-6 text-muted-foreground">{children}</p>
+  return <p className="mt-3 text-[11px] leading-5 text-muted-foreground">{children}</p>
 }
 
 function PortfolioCard({ item }: { item: ViewPortfolio }) {
   const safeUrl = item.url?.startsWith('https://') || item.url?.startsWith('http://') ? item.url : undefined
 
-  return <article className="rounded-2xl bg-muted p-5"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>{safeUrl && <a href={safeUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Lihat karya <ExternalLink className="size-4" /></a>}</article>
+  return <article className="rounded-xl bg-muted/70 p-4"><h3 className="text-[12px] font-semibold">{item.title}</h3><p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">{item.description}</p>{safeUrl && <a href={safeUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold text-primary">Lihat karya <ExternalLink className="size-3.5" /></a>}</article>
 }
 
 function Field({ label, helper, children }: { label: string; helper?: string; children: React.ReactNode }) {
-  return <label className="flex flex-col gap-2 text-sm font-medium">{label}{children}{helper && <span className="text-xs font-normal leading-5 text-muted-foreground">{helper}</span>}</label>
+  return <label className="flex flex-col gap-1.5 text-[11px] font-semibold">{label}{children}{helper && <span className="text-[10px] font-normal leading-4 text-muted-foreground">{helper}</span>}</label>
 }
 
 function splitTags(value: string) {
@@ -552,4 +552,4 @@ function newClientId() {
   return `item-${Date.now()}-${Math.random().toString(36).slice(2)}`
 }
 
-const inputClass = 'w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring'
+const inputClass = 'w-full rounded-xl border border-input bg-card px-3 py-2.5 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring'

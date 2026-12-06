@@ -173,12 +173,12 @@ export function PostFormModal({ open, mode = 'create', post = null, onClose, onS
         role="dialog"
         aria-modal="true"
         aria-labelledby="post-form-title"
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-border bg-background p-5 shadow-xl sm:rounded-3xl sm:p-7"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border bg-card p-4 shadow-xl sm:rounded-2xl sm:p-5"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Feed Temukan</p>
-            <h2 id="post-form-title" className="mt-1 font-serif text-2xl font-semibold">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">Feed Temukan</p>
+            <h2 id="post-form-title" className="mt-1 font-serif text-[20px] font-semibold">
               {mode === 'edit' ? 'Edit postingan' : 'Buat postingan'}
             </h2>
           </div>
@@ -187,16 +187,16 @@ export function PostFormModal({ open, mode = 'create', post = null, onClose, onS
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-5">
+        <form onSubmit={handleSubmit} noValidate className="mt-4 flex flex-col gap-4">
           <fieldset>
-            <legend className="text-sm font-semibold">Jenis postingan</legend>
+            <legend className="text-[11px] font-semibold">Jenis postingan</legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {availableTypeOptions.map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   onClick={() => setType(option.value)}
-                  className={`rounded-xl border p-3 text-left text-xs transition ${type === option.value ? 'border-primary bg-secondary text-primary' : 'border-border text-muted-foreground hover:bg-muted'}`}
+                  className={`rounded-xl border p-3 text-left text-[11px] transition ${type === option.value ? 'border-primary bg-secondary text-primary' : 'border-border text-muted-foreground hover:bg-muted'}`}
                 >
                   <span className="block font-semibold">{option.label}</span>
                   <span className="mt-1 block leading-5">{option.description}</span>
@@ -205,18 +205,18 @@ export function PostFormModal({ open, mode = 'create', post = null, onClose, onS
             </div>
           </fieldset>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
+          <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
             Judul
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
               placeholder={type === 'need' ? 'Contoh: Butuh desain logo untuk kedai kopi' : type === 'service' ? 'Contoh: Jasa desain identitas visual untuk UMKM' : 'Tulis judul yang jelas'}
-              className="rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring"
+              className="rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring"
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
+          <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
             Deskripsi
             <textarea
               value={body}
@@ -224,18 +224,18 @@ export function PostFormModal({ open, mode = 'create', post = null, onClose, onS
               maxLength={5000}
               rows={5}
               placeholder={type === 'need' ? 'Jelaskan kebutuhan, konteks usaha, dan hasil yang diharapkan.' : type === 'service' ? 'Jelaskan layanan, pengalaman, dan cara kerja sama.' : 'Tulis informasi atau promosi yang bermanfaat.'}
-              className="resize-none rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring"
+              className="resize-none rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring"
             />
           </label>
 
-          <div className="flex flex-col gap-1.5 text-sm font-medium">
+          <div className="flex flex-col gap-1.5 text-[11px] font-semibold">
             <label htmlFor="post-category">Kategori layanan {requiresCategory ? '(wajib)' : '(opsional)'}</label>
             <select
               id="post-category"
               value={categoryId}
               onChange={(event) => setCategoryId(event.target.value)}
               disabled={categoriesLoading}
-              className="rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
+              className="rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
             >
               <option value="">{requiresCategory ? 'Pilih kategori layanan' : 'Tanpa kategori'}</option>
               {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
@@ -257,48 +257,48 @@ export function PostFormModal({ open, mode = 'create', post = null, onClose, onS
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 text-sm font-medium">
+            <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
               Anggaran
               <input
                 value={budget}
                 onChange={(event) => setBudget(event.target.value)}
                 maxLength={100}
                 placeholder="Contoh: Rp1.000.000"
-                className="rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring"
+                className="rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
-            <label className="flex flex-col gap-1.5 text-sm font-medium">
+            <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
               Batas waktu
               <input
                 value={deadline}
                 onChange={(event) => setDeadline(event.target.value)}
                 maxLength={100}
                 placeholder="Contoh: 30 hari"
-                className="rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring"
+                className="rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
           </div>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
+          <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
             Mode kerja
             <select
               value={modeValue}
               onChange={(event) => setModeValue(event.target.value as '' | PostMode)}
-              className="rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring"
+              className="rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="">Tidak ditentukan</option>
               {postModeOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
+          <label className="flex flex-col gap-1.5 text-[11px] font-semibold">
             Keahlian
             <textarea
               value={skillsText}
               onChange={(event) => setSkillsText(event.target.value)}
               rows={2}
               placeholder="Contoh: Logo, Branding, Copywriting"
-              className="resize-none rounded-xl border border-input bg-card px-3 py-2.5 text-sm font-normal outline-none focus:ring-2 focus:ring-ring"
+              className="resize-none rounded-xl border border-input bg-card px-3 py-2 text-[12px] font-normal outline-none focus:ring-2 focus:ring-ring"
             />
             <span className="text-xs font-normal leading-5 text-muted-foreground">
               Pisahkan dengan koma. Tulis keahlian spesifik, bukan nama kategori. Nama kategori otomatis tidak dimasukkan sebagai keahlian.
@@ -309,8 +309,8 @@ export function PostFormModal({ open, mode = 'create', post = null, onClose, onS
           {error && <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-sm text-destructive">{error}</p>}
 
           <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
-            <button type="button" onClick={onClose} disabled={saving} className="rounded-xl border border-border px-4 py-2.5 text-sm font-semibold disabled:opacity-50">Batal</button>
-            <button type="submit" disabled={submitDisabled} className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="button" onClick={onClose} disabled={saving} className="rounded-full border border-border px-4 py-2.5 text-[11px] font-semibold disabled:opacity-50">Batal</button>
+            <button type="submit" disabled={submitDisabled} className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background disabled:cursor-not-allowed disabled:opacity-60">
               {saving && <Loader2 className="size-4 animate-spin" />}
               {mode === 'edit' ? 'Simpan perubahan' : `Publikasikan ${postTypeText(type)}`}
             </button>

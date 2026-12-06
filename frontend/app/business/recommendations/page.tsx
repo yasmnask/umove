@@ -35,39 +35,39 @@ export default function RecommendationsPage() {
 
   return (
     <AuthenticatedShell>
-      <main className="min-h-screen bg-muted/35 px-5 py-6 sm:px-8 sm:py-10">
-        <div className="mx-auto max-w-6xl">
-          <Link href="/business/assessment/result" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-4" /> Kembali ke hasil penilaian
+      <main className="min-h-0 px-5 py-6 sm:px-7 lg:px-9 lg:py-7">
+        <div className="mx-auto max-w-[1280px]">
+          <Link href="/business/assessment/result" className="inline-flex items-center gap-2 text-[11px] font-medium text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-3.5" /> Kembali ke hasil penilaian
           </Link>
 
-          <header className="mt-8 max-w-3xl">
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary text-primary">
-              <Sparkles className="size-6" />
+          <header className="mt-5 max-w-3xl">
+            <div className="flex size-11 items-center justify-center rounded-xl bg-secondary text-primary">
+              <Sparkles className="size-5" />
             </div>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Tahap 2 · Rule-Based Recommendation</p>
-            <h1 className="mt-3 font-serif text-4xl font-semibold">Rekomendasi Pengembangan</h1>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">Tahap 2 · Rule-Based Recommendation</p>
+            <h1 className="mt-2 font-serif text-[30px] font-bold tracking-[-0.04em] sm:text-[34px]">Rekomendasi Pengembangan</h1>
+            <p className="mt-2 text-[13px] leading-6 text-muted-foreground">
               Tindakan pengembangan dan kategori layanan ditampilkan secara terpisah. Hasil hanya muncul jika aturan yang cocok sudah diaktifkan dan divalidasi.
             </p>
           </header>
 
           {!hasAssessment && (
-            <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
               <div className="flex items-start gap-3">
-                <Lightbulb className="mt-0.5 size-5 shrink-0 text-primary" />
+                <Lightbulb className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div>
-                  <h2 className="font-semibold">Assessment belum tersedia</h2>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">Lengkapi assessment terlebih dahulu agar aturan dapat dicocokkan dengan jawabanmu.</p>
+                  <h2 className="text-[13px] font-semibold">Assessment belum tersedia</h2>
+                  <p className="mt-1 text-[11px] leading-5 text-muted-foreground">Lengkapi assessment terlebih dahulu agar aturan dapat dicocokkan dengan jawabanmu.</p>
                 </div>
               </div>
-              <Link href="/business/assessment" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">
-                Mulai assessment <ArrowRight className="size-4" />
+              <Link href="/business/assessment" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[11px] font-semibold text-background">
+                Mulai assessment <ArrowRight className="size-3.5" />
               </Link>
             </div>
           )}
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <RecommendationSection
               title="Tindakan pengembangan"
               description="Langkah yang dapat dipertimbangkan berdasarkan aturan yang cocok dengan jawaban assessment."
@@ -93,15 +93,15 @@ export default function RecommendationsPage() {
             />
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-border bg-background p-5">
-            <Lightbulb className="mt-0.5 size-5 shrink-0 text-primary" />
-            <p className="text-sm leading-6 text-muted-foreground">
+          <div className="mt-4 flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
+            <Lightbulb className="mt-0.5 size-4 shrink-0 text-primary" />
+            <p className="text-[11px] leading-5 text-muted-foreground">
               Aturan disimpan terpisah dari tampilan dan belum berisi pemetaan contoh. Tidak ada tindakan atau kategori layanan yang direka ketika aturan tervalidasi belum tersedia.
             </p>
           </div>
 
-          <Link href="/app" className="mt-8 inline-flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold">
-            <Compass className="size-4 text-primary" /> Kembali ke dashboard
+          <Link href="/app" className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-[11px] font-semibold">
+            <Compass className="size-3.5 text-primary" /> Kembali ke dashboard
           </Link>
         </div>
       </main>
@@ -121,22 +121,22 @@ function RecommendationSection({
   items: { id: string; title: string; description: string; evidence: string; href?: string }[]
 }) {
   return (
-    <section className="rounded-3xl border border-border bg-background p-6 sm:p-8">
-      <h2 className="font-serif text-2xl font-semibold">{title}</h2>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+    <section className="rounded-2xl border border-border bg-card p-4 shadow-[0_12px_32px_-36px_rgba(46,93,150,0.4)] sm:p-5">
+      <h2 className="font-serif text-[18px] font-semibold">{title}</h2>
+      <p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">{description}</p>
       {items.length > 0 ? (
-        <ul className="mt-6 flex flex-col gap-4">
+        <ul className="mt-4 flex flex-col gap-3">
           {items.map((item) => (
-            <li key={item.id} className="rounded-2xl bg-muted p-4">
-              <h3 className="font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">{item.evidence}</p>
-              {item.href && <Link href={item.href} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Lihat freelancer yang sesuai <ArrowRight className="size-4" /></Link>}
+            <li key={item.id} className="rounded-xl bg-muted/70 p-4">
+              <h3 className="text-[12px] font-semibold">{item.title}</h3>
+              <p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">{item.description}</p>
+              <p className="mt-2 text-[10px] leading-5 text-muted-foreground">{item.evidence}</p>
+              {item.href && <Link href={item.href} className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold text-primary">Lihat freelancer yang sesuai <ArrowRight className="size-3.5" /></Link>}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-6 rounded-xl bg-muted p-4 text-sm leading-6 text-muted-foreground">{emptyMessage}</p>
+        <p className="mt-4 rounded-xl bg-muted/70 p-4 text-[11px] leading-5 text-muted-foreground">{emptyMessage}</p>
       )}
     </section>
   )

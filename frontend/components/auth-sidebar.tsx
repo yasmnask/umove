@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ClipboardCheck, HelpCircle, LayoutDashboard, Search, Settings, Sparkles, Store, UserRound, Users } from 'lucide-react'
+import { ClipboardCheck, HelpCircle, LayoutDashboard, Search, Settings, Sparkles, UserRound, Users } from 'lucide-react'
 import { profilePathForUser, roleLabel, userInitials } from '@/lib/auth'
 import { useAuthUser } from '@/lib/use-auth-user'
 
@@ -29,10 +29,10 @@ export function AuthSidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border/70 bg-card px-5 py-6 lg:flex">
       <Link href="/" className="flex items-center gap-2.5">
-        <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <Store className="size-[18px]" />
+        <span className="flex size-8 items-center justify-center rounded-full border border-border bg-card font-serif text-sm font-semibold">
+          U
         </span>
-        <span className="font-serif text-lg font-semibold">UMKM Growth</span>
+        <span className="font-serif text-[20px] font-semibold tracking-[-0.02em]">U-MOVE</span>
       </Link>
 
       <nav className="mt-12 flex flex-col gap-1" aria-label="Navigasi utama">

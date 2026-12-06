@@ -99,11 +99,11 @@ export function ProfessionalDirectory({
     <section aria-labelledby="professionals-heading">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Direktori layanan profesional</p>
-          <h2 id="professionals-heading" className="mt-2 font-serif text-3xl font-semibold">Temukan freelancer</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Pencarian mencakup nama, judul layanan, bio, dan domisili. Kecocokan kategori mengikuti layanan aktif yang tercantum di profil.</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">Direktori layanan profesional</p>
+          <h2 id="professionals-heading" className="mt-1.5 font-serif text-[20px] font-semibold">Temukan freelancer</h2>
+          <p className="mt-1.5 max-w-2xl text-[11px] leading-5 text-muted-foreground">Pencarian mencakup nama, judul layanan, bio, dan domisili. Kecocokan kategori mengikuti layanan aktif yang tercantum di profil.</p>
         </div>
-        <label className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5 text-sm sm:w-72">
+        <label className="flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-[11px] sm:w-72">
           <span className="sr-only">Filter kategori layanan</span>
           <select
             value={categoryId}
@@ -157,10 +157,10 @@ export function ProfessionalDirectory({
           {profiles.map((profile) => <ProfessionalCard key={profile.id} profile={profile} />)}
         </div>
       ) : (
-        <div className="mt-6 rounded-3xl border border-dashed border-border bg-card p-8 text-center">
-          <Sparkles className="mx-auto size-6 text-primary" />
-          <h3 className="mt-3 font-serif text-xl font-semibold">Belum ada profil yang cocok</h3>
-          <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-muted-foreground">Belum ada layanan freelancer pada kategori atau kata kunci tersebut. Coba ubah filter, atau kembali setelah profil layanan tersedia.</p>
+        <div className="mt-6 rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+          <Sparkles className="mx-auto size-5 text-primary" />
+          <h3 className="mt-3 font-serif text-[17px] font-semibold">Belum ada profil yang cocok</h3>
+          <p className="mx-auto mt-1.5 max-w-lg text-[12px] leading-5 text-muted-foreground">Belum ada layanan freelancer pada kategori atau kata kunci tersebut. Coba ubah filter, atau kembali setelah profil layanan tersedia.</p>
         </div>
       )}
 
@@ -188,22 +188,22 @@ function ProfessionalCard({ profile }: { profile: DirectoryProfessional }) {
   const skills = profile.skills ?? []
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-5">
+    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-4 shadow-[0_12px_32px_-36px_rgba(46,93,150,0.4)]">
       <div className="flex items-start gap-3">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-secondary font-serif text-lg font-semibold text-primary">{userInitials(profile.name)}</span>
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary font-serif text-base font-semibold text-primary">{userInitials(profile.name)}</span>
         <div className="min-w-0">
-          <h3 className="truncate font-semibold">{profile.name}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{profile.title || 'Freelancer'}</p>
-          <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="size-3.5" />{profile.location || 'Domisili belum ditambahkan'}</p>
+          <h3 className="truncate text-[13px] font-semibold">{profile.name}</h3>
+          <p className="mt-1 text-[11px] text-muted-foreground">{profile.title || 'Freelancer'}</p>
+          <p className="mt-1.5 flex items-center gap-1 text-[10px] text-muted-foreground"><MapPin className="size-3" />{profile.location || 'Domisili belum ditambahkan'}</p>
         </div>
       </div>
-      <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">{profile.bio || profile.services[0]?.title || 'Deskripsi profil belum ditambahkan.'}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {categoryNames.length > 0 ? categoryNames.map((name) => <span key={name} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-primary">{name}</span>) : <span className="text-xs text-muted-foreground">Belum mencantumkan kategori layanan</span>}
+      <p className="mt-3 line-clamp-3 text-[11px] leading-5 text-muted-foreground">{profile.bio || profile.services[0]?.title || 'Deskripsi profil belum ditambahkan.'}</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {categoryNames.length > 0 ? categoryNames.map((name) => <span key={name} className="rounded-full bg-secondary px-2.5 py-1 text-[10px] font-medium text-primary">{name}</span>) : <span className="text-[10px] text-muted-foreground">Belum mencantumkan kategori layanan</span>}
       </div>
-      {skills.length > 0 && <p className="mt-3 line-clamp-1 text-xs text-muted-foreground">Keahlian: {skills.join(' · ')}</p>}
-      <Link href={`/professionals/${encodeURIComponent(profile.id)}`} className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-primary">
-        Lihat layanan dan portofolio <ArrowRight className="size-4" />
+      {skills.length > 0 && <p className="mt-2 line-clamp-1 text-[10px] text-muted-foreground">Keahlian: {skills.join(' · ')}</p>}
+      <Link href={`/professionals/${encodeURIComponent(profile.id)}`} className="mt-auto inline-flex items-center gap-2 pt-4 text-[11px] font-semibold text-primary">
+        Lihat layanan dan portofolio <ArrowRight className="size-3.5" />
       </Link>
     </article>
   )

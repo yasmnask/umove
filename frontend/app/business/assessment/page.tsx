@@ -233,13 +233,13 @@ export default function AssessmentPage() {
   if (loadError) {
     return (
       <UMoveShell>
-        <section className="px-5 py-7 sm:px-7 lg:px-10 lg:py-9">
-          <div className="mx-auto max-w-3xl rounded-[1.35rem] border border-destructive/20 bg-card p-7 sm:p-10">
-            <AlertTriangle className="size-6 text-destructive" />
-            <h1 className="mt-5 font-serif text-3xl font-bold">Assessment belum dapat dimuat</h1>
-            <p role="alert" className="mt-3 text-sm leading-6 text-muted-foreground">{loadError}</p>
-            <button type="button" onClick={() => setAttempt((value) => value + 1)} className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
-              Coba lagi <ArrowRight className="size-4" />
+        <section className="px-5 py-6 sm:px-7 lg:px-9 lg:py-7">
+          <div className="mx-auto max-w-3xl rounded-2xl border border-destructive/20 bg-card p-5 sm:p-6">
+            <AlertTriangle className="size-5 text-destructive" />
+            <h1 className="mt-4 font-serif text-[24px] font-bold tracking-[-0.03em]">Assessment belum dapat dimuat</h1>
+            <p role="alert" className="mt-2 text-[12px] leading-5 text-muted-foreground">{loadError}</p>
+            <button type="button" onClick={() => setAttempt((value) => value + 1)} className="mt-4 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background">
+              Coba lagi <ArrowRight className="size-3.5" />
             </button>
           </div>
         </section>
@@ -249,27 +249,27 @@ export default function AssessmentPage() {
 
   return (
     <UMoveShell>
-      <section className="px-5 py-7 sm:px-7 lg:px-10 lg:py-9">
+      <section className="px-5 py-6 sm:px-7 lg:px-9 lg:py-7">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
-            <h1 className="font-serif text-[34px] font-bold tracking-[-0.045em] sm:text-[42px]">Assessment Kebutuhan Usaha</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            <h1 className="font-serif text-[30px] font-bold tracking-[-0.04em] sm:text-[34px]">Assessment Kebutuhan Usaha</h1>
+            <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-muted-foreground">
               Jawab {allQuestions.length || 28} indikator baseline pada {dimensions.length || 7} dimensi usaha. Jawaban disimpan sebagai snapshot saat submit.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="text-right">
-              <p className="text-[11px] font-medium text-muted-foreground">Status Instrumen</p>
-              <p className="mt-1 font-serif text-2xl font-bold leading-none">{allQuestions.length} Indikator Baseline</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="text-left">
+              <p className="text-[10px] font-medium text-muted-foreground">Status Instrumen</p>
+              <p className="mt-1 font-serif text-[20px] font-bold leading-none">{allQuestions.length} Indikator Baseline</p>
             </div>
-            <span className="rounded-full bg-[#fbf0d4] px-3.5 py-2 text-xs font-semibold text-[#7a5b17]">{validationStatus}</span>
+            <span className="rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold text-accent-foreground">{validationStatus}</span>
           </div>
         </div>
 
-        <div className="mt-7 grid gap-4 lg:grid-cols-[minmax(290px,0.62fr)_1.38fr]">
-          <aside className="h-fit rounded-[1.35rem] border border-white/70 bg-card p-5 shadow-[0_16px_44px_-38px_rgba(29,58,95,0.45)] sm:p-6">
-            <h2 className="font-serif text-xl font-semibold">{dimensions.length || 7} Dimensi Usaha</h2>
-            <div className="mt-5 flex flex-col gap-2">
+        <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(270px,0.64fr)_1.36fr]">
+          <aside className="h-fit rounded-2xl border border-border/70 bg-card p-4 shadow-[0_16px_44px_-40px_rgba(46,93,150,0.4)] sm:p-5">
+            <h2 className="font-serif text-[18px] font-semibold">{dimensions.length || 7} Dimensi Usaha</h2>
+            <div className="mt-4 flex flex-col gap-1.5">
               {dimensions.map((dimension, index) => {
                 const total = dimension.indicators.length
                 const answered = dimension.indicators.filter((indicator) => isAnswered(answers[indicator.slug])).length
@@ -281,23 +281,23 @@ export default function AssessmentPage() {
                     key={dimension.id}
                     type="button"
                     onClick={() => setActiveIndex(index)}
-                    className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left transition ${
+                    className={`flex min-h-[46px] w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition ${
                       active
-                        ? 'bg-primary text-primary-foreground shadow-sm'
+                        ? 'bg-foreground text-background shadow-sm'
                         : total === 0
-                          ? 'bg-[#fbf0d4]/75 text-[#7a5b17] hover:bg-[#fbf0d4]'
-                          : 'bg-muted/75 text-foreground hover:bg-secondary'
+                          ? 'bg-accent/70 text-accent-foreground hover:bg-accent'
+                          : 'bg-muted/70 text-foreground hover:bg-secondary'
                     }`}
                   >
-                    <span className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${active ? 'bg-white/15' : total === 0 ? 'bg-white/55' : 'bg-card'}`}>
-                      {completeDimension ? <CheckCircle2 className="size-4" /> : index + 1}
+                    <span className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${active ? 'bg-background/15' : total === 0 ? 'bg-card/65' : 'bg-card'}`}>
+                      {completeDimension ? <CheckCircle2 className="size-3.5" /> : index + 1}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{dimension.label}</span>
-                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                    <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">{dimension.label}</span>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                       active
                         ? 'bg-accent text-accent-foreground'
                         : total === 0
-                          ? 'bg-white/55 text-[#7a5b17]'
+                          ? 'bg-card/65 text-accent-foreground'
                           : 'bg-card text-muted-foreground'
                     }`}>
                       {total === 0 ? 'Belum dinilai' : answered > 0 ? `${answered}/${total}` : `${total} ind.`}
@@ -307,64 +307,64 @@ export default function AssessmentPage() {
               })}
             </div>
 
-            <div className="mt-5 flex items-start gap-2 rounded-xl bg-secondary/70 px-3.5 py-3 text-[11px] leading-5 text-secondary-foreground">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0" />
+            <div className="mt-4 flex items-start gap-2 rounded-xl bg-secondary/65 px-3 py-2.5 text-[10px] leading-5 text-secondary-foreground">
+              <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
               {assessmentReviewNotice}
             </div>
           </aside>
 
-          <div className="rounded-[1.35rem] border border-white/70 bg-card p-5 shadow-[0_16px_44px_-38px_rgba(29,58,95,0.45)] sm:p-7">
-            <div className="flex flex-col gap-3 border-b border-border/70 pb-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="rounded-2xl border border-border/70 bg-card p-4 shadow-[0_16px_44px_-40px_rgba(46,93,150,0.4)] sm:p-5">
+            <div className="flex flex-col gap-3 border-b border-border/70 pb-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Dimensi {activeIndex + 1} dari {dimensions.length || 7}
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-bold tracking-[-0.03em] sm:text-3xl">{currentDimension?.label ?? 'Assessment'}</h2>
-                <p className="mt-2 max-w-xl text-xs leading-5 text-muted-foreground">
+                <h2 className="mt-1.5 font-serif text-[20px] font-bold tracking-[-0.025em] sm:text-[22px]">{currentDimension?.label ?? 'Assessment'}</h2>
+                <p className="mt-1.5 max-w-xl text-[11px] leading-5 text-muted-foreground">
                   Jawab sesuai kondisi usaha saat ini. Tidak ada jawaban yang salah.
                 </p>
               </div>
-              <span className={`w-fit shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold ${submitted ? 'bg-accent text-accent-foreground' : assessment ? 'bg-secondary text-secondary-foreground' : 'bg-muted text-muted-foreground'}`}>
+              <span className={`w-fit shrink-0 rounded-full px-3 py-1.5 text-[10px] font-semibold ${submitted ? 'bg-accent text-accent-foreground' : assessment ? 'bg-secondary text-secondary-foreground' : 'bg-muted text-muted-foreground'}`}>
                 {submitted ? 'Sudah dikirim' : assessment ? 'Draft jawaban' : 'Belum dimulai'}
               </span>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <div className="h-2 flex-1 rounded-full bg-muted">
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="h-1.5 flex-1 rounded-full bg-muted">
                 <div
-                  className="h-2 rounded-full bg-primary transition-all"
+                  className="h-1.5 rounded-full bg-primary transition-all"
                   style={{ width: `${allQuestions.length > 0 ? (totalAnswered / allQuestions.length) * 100 : 0}%` }}
                 />
               </div>
-              <p className="shrink-0 text-[11px] font-medium text-muted-foreground">{totalAnswered} dari {allQuestions.length} terjawab</p>
+              <p className="shrink-0 text-[10px] font-medium text-muted-foreground">{totalAnswered} dari {allQuestions.length} terjawab</p>
             </div>
 
             {submitted && (
-              <div className="mt-5 flex flex-col gap-3 rounded-xl bg-accent/55 px-4 py-3 text-xs leading-5 text-accent-foreground sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-4 flex flex-col gap-3 rounded-xl bg-accent/55 px-3.5 py-2.5 text-[11px] leading-5 text-accent-foreground sm:flex-row sm:items-center sm:justify-between">
                 <span>Assessment terakhir sudah dikirim. Mulai sesi baru untuk mengisi ulang jawaban.</span>
-                <button type="button" onClick={startNew} disabled={saving} className="inline-flex w-fit items-center gap-2 rounded-full bg-primary px-4 py-2 text-[11px] font-semibold text-primary-foreground disabled:opacity-60">
-                  {saving ? <Loader2 className="size-3.5 animate-spin" /> : <RotateCcw className="size-3.5" />} Mulai Sesi Baru
+                <button type="button" onClick={startNew} disabled={saving} className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-3.5 py-1.5 text-[10px] font-semibold text-background disabled:opacity-60">
+                  {saving ? <Loader2 className="size-3 animate-spin" /> : <RotateCcw className="size-3" />} Mulai Sesi Baru
                 </button>
               </div>
             )}
 
             {actionError && (
-              <p role="alert" className="mt-5 flex items-start gap-2 rounded-xl bg-destructive/10 px-4 py-3 text-xs font-medium leading-5 text-destructive">
-                <AlertTriangle className="mt-0.5 size-4 shrink-0" /> {actionError}
+              <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl bg-destructive/10 px-3.5 py-2.5 text-[10px] font-medium leading-5 text-destructive">
+                <AlertTriangle className="mt-0.5 size-3.5 shrink-0" /> {actionError}
               </p>
             )}
             {savedMessage && (
-              <p role="status" className="mt-5 flex items-center gap-2 rounded-xl bg-accent/60 px-4 py-3 text-xs font-medium leading-5 text-accent-foreground">
-                <CheckCircle2 className="size-4" /> {savedMessage}
+              <p role="status" className="mt-4 flex items-center gap-2 rounded-xl bg-accent/60 px-3.5 py-2.5 text-[10px] font-medium leading-5 text-accent-foreground">
+                <CheckCircle2 className="size-3.5" /> {savedMessage}
               </p>
             )}
 
-            <div className="mt-5 flex flex-col gap-3">
+            <div className="mt-4 flex flex-col gap-2.5">
               {categoryQuestions.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-border bg-muted/55 px-5 py-8 text-center">
-                  <ClipboardCheck className="mx-auto size-6 text-primary" />
-                  <h3 className="mt-4 font-semibold">Indikator dimensi ini belum tersedia</h3>
-                  <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-muted-foreground">
+                <div className="rounded-xl border border-dashed border-border bg-muted/55 px-4 py-6 text-center">
+                  <ClipboardCheck className="mx-auto size-5 text-primary" />
+                  <h3 className="mt-3 text-[12px] font-semibold">Indikator dimensi ini belum tersedia</h3>
+                  <p className="mx-auto mt-1.5 max-w-md text-[10px] leading-5 text-muted-foreground">
                     Dimensi ini belum memiliki indikator baseline tervalidasi sehingga tidak dinilai. Tidak ada skor atau asumsi yang dibuat.
                   </p>
                 </div>
@@ -383,17 +383,17 @@ export default function AssessmentPage() {
               )}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-border/70 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
-                <Link href="/app" className="inline-flex items-center gap-2 rounded-full px-2 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground">
+                <Link href="/app" className="inline-flex items-center gap-2 rounded-full px-2 py-2 text-[10px] font-semibold text-muted-foreground hover:text-foreground">
                   <ArrowLeft className="size-3.5" /> Kembali ke ringkasan
                 </Link>
               </div>
 
               <div className="flex flex-col gap-2 sm:flex-row">
                 {submitted ? (
-                  <Link href="/business/assessment/result" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
-                    Lihat Jawaban Tersimpan <ArrowRight className="size-4" />
+                  <Link href="/business/assessment/result" className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background">
+                    Lihat Jawaban Tersimpan <ArrowRight className="size-3.5" />
                   </Link>
                 ) : (
                   <>
@@ -401,20 +401,20 @@ export default function AssessmentPage() {
                       type="button"
                       onClick={saveDraft}
                       disabled={saving || submitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-4 py-2.5 text-[11px] font-semibold text-secondary-foreground disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+                      {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
                       {saving ? 'Menyimpan…' : 'Simpan Draft'}
                     </button>
                     <button
                       type="button"
                       onClick={submit}
                       disabled={saving || submitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-[11px] font-semibold text-background disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {submitting ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+                      {submitting ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
                       {submitting ? 'Mengirim…' : 'Submit & Simpan Snapshot'}
-                      {!submitting && <ArrowRight className="size-4" />}
+                      {!submitting && <ArrowRight className="size-3.5" />}
                     </button>
                   </>
                 )}
@@ -446,16 +446,16 @@ function QuestionCard({
   const multiple = question.type === 'multiple'
 
   return (
-    <fieldset className="rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5">
+    <fieldset className="rounded-xl border border-border/80 bg-muted/30 p-3.5 sm:p-4">
       <legend className="sr-only">{question.question}</legend>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-secondary px-3 py-1 text-[10px] font-semibold text-secondary-foreground">{question.slug}</span>
-        <span className="text-[10px] font-medium text-muted-foreground">Pertanyaan {index + 1}</span>
+        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[9px] font-semibold text-secondary-foreground">{question.slug}</span>
+        <span className="text-[9px] font-medium text-muted-foreground">Pertanyaan {index + 1}</span>
       </div>
-      <h3 className="mt-3 text-base font-semibold leading-6">{question.question}</h3>
-      {helper && <p className="mt-2 text-[11px] leading-5 text-muted-foreground">{helper}</p>}
+      <h3 className="mt-2 text-[13px] font-semibold leading-5">{question.question}</h3>
+      {helper && <p className="mt-1.5 text-[10px] leading-5 text-muted-foreground">{helper}</p>}
 
-      <div className={`mt-4 grid gap-2 ${multiple ? 'sm:grid-cols-2' : 'sm:grid-cols-2'}`}>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {question.options.map((option) => {
           const checked = multiple ? Array.isArray(answer) && answer.includes(option) : answer === option
           return (
@@ -468,14 +468,14 @@ function QuestionCard({
                 else onChange(option)
               }}
               aria-pressed={checked}
-              className={`flex min-h-[46px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition ${
+              className={`flex min-h-[40px] items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-[11px] font-medium transition ${
                 checked
                   ? 'border-primary bg-secondary text-secondary-foreground'
                   : 'border-border bg-card hover:border-primary/35 hover:bg-secondary/40'
               } disabled:cursor-not-allowed disabled:opacity-70`}
             >
               <span>{option}</span>
-              {checked && <Check className="size-4 shrink-0" />}
+              {checked && <Check className="size-3.5 shrink-0" />}
             </button>
           )
         })}
